@@ -41,8 +41,6 @@ Une personne âgée qui vit seule souffre de **fibrillation auriculaire (FA) par
 4. **surveiller** le rythme après la prise ;
 5. **alerter** en cas de problème (LED rouge rapide, sirène, notification au médecin) : pilule non prise, deuxième prise, pilulier tombé, FA qui persiste après la prise.
 
-> ⚠️ **Projet pédagogique.** Le système ne pose pas de diagnostic et ne choisit pas de traitement : il rappelle une consigne déjà prescrite et vérifie qu'elle est suivie. Les doses et les indications relèvent du médecin.
-
 ---
 
 ## 2. Architecture mise à jour
@@ -308,11 +306,9 @@ Des nœuds **TEST** permettent de vérifier tout le scénario sans ESP32. Chaque
 - **Le pilulier vérifie un geste, pas l'ingestion** : la personne peut sortir la pilule sans l'avaler.
 - **Données limitées** : 21 min de gestes, un seul pilulier, une seule position du capteur, peu de personnes. Un autre pilulier ou une autre personne peuvent faire baisser la précision.
 - **Confusion `prise` / `transport`** (9,5 % des fenêtres de prise en test) : compensée par la règle des 2 fenêtres de suite et par l'écart de 5 s entre deux gestes.
-- **Fils entre le pilulier et l'ESP32** : pendant la collecte, le MPU6050 a cessé de répondre après 26 chutes (fil desserré ou bus I2C bloqué par le choc). Nous avons ajouté une relance automatique du capteur, mais un vrai produit aurait l'ESP32 et une batterie **dans** le pilulier.
 
 **Limites techniques**
 - **Délais de démonstration courts** (2 min pour prendre la pilule, 2 min de suivi). En vrai, ils seraient fixés par le médecin.
-- **Réseau** : sans WiFi ou sans Raspberry, pas de scénario ni d'alarme. Le broker MQTT n'a ni mot de passe ni chiffrement (TLS) : acceptable en TP, pas pour des données de santé réelles.
 - **Seuils réglés à la main** (80 %, 2 résultats, 5 s) sur nos essais : ils mériteraient une validation sur plus de données.
 
 ---
