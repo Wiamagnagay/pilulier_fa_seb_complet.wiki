@@ -237,16 +237,3 @@ Moniteur série sur notre carte :
 
 Temps mesuré : **14,8 ms** par analyse (traitement du signal 13 ms + réseau 1 ms).
 
----
-
-## 12. Jeux de données open source proches
-
-Il n'existe **pas** de jeu de données public avec un capteur placé **dans un pilulier**. C'est pourquoi la collecte du groupe est la source principale (et la seule qui correspond exactement à notre capteur). Jeux de données proches, pour comparer ou compléter :
-
-| Jeu de données | Contenu | Utilité pour nous | Licence |
-|---|---|---|---|
-| **DoseMate** (UMass, CHIL 2024) – https://gitlab.com/umass-smelt-lab/dosemate | IMU 6 axes de montre, 20 participants, prises de médicaments réelles (pilulier ouvert, pilule prise ou non) | idée du protocole ; capteur au poignet, donc pas directement réutilisable | non précisée : vérifier avant usage |
-| **OPPORTUNITY** (UCI) – https://archive.ics.uci.edu/dataset/226 | capteurs d'accélération et de rotation **fixés sur 12 objets** de la cuisine, 4 personnes | gestes « saisir / manipuler un objet » mesurés sur l'objet lui-même, comme notre pilulier | CC BY 4.0 |
-| **UCI HAPT** – https://archive.ics.uci.edu/dataset/341 | accéléromètre + gyroscope de smartphone à 50 Hz, 30 personnes, marche, escaliers, transitions | exemples de `transport` (téléphone à la ceinture, proche d'un pilulier dans la poche) | voir la page UCI |
-
-Pour les mélanger avec nos données, il faut les mêmes axes, les mêmes unités (m/s², °/s) et la même fréquence (50 Hz). Rééchantillonnez si besoin, et indiquez-le dans le wiki.
